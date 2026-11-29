@@ -97,7 +97,7 @@ export default function FAQSection() {
             Frequently Asked Questions
           </h2>
           <p className="text-lg text-slate-600 font-medium max-w-2xl mx-auto">
-            Everything you need to know about shipping your vehicle with America Car Transport.
+            Straight answers to the questions customers ask us most before they book.
           </p>
         </div>
 

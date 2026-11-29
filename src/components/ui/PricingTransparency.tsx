@@ -6,11 +6,11 @@ import { motion, useInView, animate } from "framer-motion";
 import { Truck, Car, Package, MapPin, Snowflake, Play } from "lucide-react";
 
 const factors = [
-  { title: "Vehicle Size & Weight", desc: "Larger vehicles take more carrier space and cost more to ship.", icon: Truck },
-  { title: "Vehicle Condition", desc: "Non-running vehicles need special loading equipment, adding cost.", icon: Car },
-  { title: "Transport Type", desc: "Open transport is affordable; enclosed offers maximum protection.", icon: Package },
-  { title: "Distance & Route", desc: "Longer routes cost more total; shorter routes cost more per mile.", icon: MapPin },
-  { title: "Season & Demand", desc: "Snowbird season and summer moves tend to be busier and pricier.", icon: Snowflake },
+  { title: "Vehicle Size & Weight", desc: "SUVs and pickups take up more room on the trailer than a sedan, so they cost more to move.", icon: Truck },
+  { title: "Vehicle Condition", desc: "If the car doesn't run, the driver needs a winch to load it, which adds to the price.", icon: Car },
+  { title: "Transport Type", desc: "Open carriers keep the price down; an enclosed trailer costs more but keeps the car fully covered.", icon: Package },
+  { title: "Distance & Route", desc: "A longer trip costs more overall, but the price per mile drops as the distance grows.", icon: MapPin },
+  { title: "Season & Demand", desc: "Prices rise when demand peaks, such as snowbird season and the summer moving months.", icon: Snowflake },
 ];
 
 export default function PricingTransparency() {
@@ -79,7 +79,7 @@ export default function PricingTransparency() {
             How Much Does It Cost to Transport a Car?
           </h2>
           <p className="act-lead mb-10">
-            Auto transport pricing is highly dynamic. Click the options below to interact with our real-time pricing matrix and see how different factors impact the average market rate.
+            Your price depends on a few things you control. Change the options below to see how distance, vehicle size and trailer type move the typical cost.
           </p>
 
           {/* Interactive Controls */}

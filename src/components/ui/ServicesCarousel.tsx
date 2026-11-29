@@ -7,7 +7,7 @@ import { ArrowRight } from "lucide-react";
 const servicesWeOffer = [
   {
     title: "Door-to-Door Transport",
-    desc: "We pick up and deliver directly to your address — no terminal drop-offs, no extra hassle.",
+    desc: "A carrier collects your vehicle at your home or office and drops it at the address you choose, as close as a full-size truck can safely reach.",
     img: "/america-car-transport-door-to-door-vehicle-shipping-service-400.webp",
     alt: "America Car Transport door to door vehicle shipping service delivering a car directly to a driveway",
     tag: "Convenient",
@@ -16,7 +16,7 @@ const servicesWeOffer = [
   },
   {
     title: "Open Car Transport",
-    desc: "The most affordable way to ship your vehicle. Safe, reliable, and used for 90% of all shipments.",
+    desc: "Your vehicle rides on a multi-car carrier, the same trucks dealers use. The lowest-cost option and the right fit for most everyday cars.",
     img: "/america-car-transport-open-car-shipping-affordable-400.webp",
     alt: "America Car Transport open car shipping carrier moving multiple vehicles affordably",
     tag: "Best Value",
@@ -25,7 +25,7 @@ const servicesWeOffer = [
   },
   {
     title: "Enclosed Auto Transport",
-    desc: "Maximum protection for luxury, classic, or exotic vehicles. Fully enclosed trailers shield from weather.",
+    desc: "Your vehicle travels inside a covered trailer, away from rain, road debris and dust. Best for classic, luxury and low-clearance cars.",
     img: "/america-car-transport-enclosed-auto-transport-premium-protection-400.webp",
     alt: "America Car Transport enclosed auto transport truck providing premium protection for luxury vehicles",
     tag: "Premium",
@@ -34,7 +34,7 @@ const servicesWeOffer = [
   },
   {
     title: "Expedited Auto Transport",
-    desc: "Need it fast? Priority pickup and delivery with the shortest possible transit time.",
+    desc: "On a deadline? We put your order at the front of the line with our carriers for an earlier pickup date and a more direct route.",
     img: "/america-car-transport-expedited-fast-vehicle-shipping-400.webp",
     alt: "America Car Transport expedited fast vehicle shipping service for urgent deliveries",
     tag: "Fast",
@@ -115,7 +115,7 @@ export default function ServicesCarousel() {
             </h2>
             <p className="act-lead">
               {activeTab === "offer"
-                ? "Whether you're shipping across the street or across the country, America Car Transport makes it easy to choose the right option."
+                ? "Every shipment is different. Pick the service that fits your car, your deadline and your budget, and we match you with the right carrier."
                 : "We provide tailored logistics for automotive businesses, auctions, commercial fleets, and private car buyers."}
             </p>
           </div>

@@ -13,7 +13,7 @@ export default function CTABanner() {
             Ready To Book Your Vehicle Shipment With America Car Transport?
           </h2>
           <p className="text-white/90 text-lg">
-            Get your free quote in 30 seconds and experience hassle-free auto transport.
+            Tell us your route and vehicle and get a free quote in about 30 seconds, with no upfront deposit.
           </p>
         </div>
         <div className="flex flex-wrap gap-3 shrink-0">
