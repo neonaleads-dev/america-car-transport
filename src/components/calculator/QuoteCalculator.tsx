@@ -34,6 +34,10 @@ function getDistanceMiles(lat1: number, lon1: number, lat2: number, lon2: number
   return R * c;
 }
 
+// Trucks drive roads, not straight lines. Used only when the road-route
+// lookup (/api/distance) is unavailable; measured average on ACT routes.
+const ROAD_FACTOR = 1.15;
+
 const TOP_MAKES = [
   "Acura", "Alfa Romeo", "Audi", "BMW", "Buick", "Cadillac", "Chevrolet", "Chrysler", 
   "Dodge", "FIAT", "Ford", "GMC", "Honda", "Hyundai", "INFINITI", "Jaguar", "Jeep", 
@@ -83,6 +87,8 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
   const [locationTo, setLocationTo] = useState<LocationData | null>(null);
   const [loadingFrom, setLoadingFrom] = useState(false);
   const [loadingTo, setLoadingTo] = useState(false);
+  const [routeMiles, setRouteMiles] = useState<{ miles: number; source: string } | null>(null);
+  const [loadingMiles, setLoadingMiles] = useState(false);
 
   const inputRefFrom = useRef<HTMLInputElement>(null);
   const inputRefTo = useRef<HTMLInputElement>(null);
@@ -98,6 +104,7 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
   useEffect(() => {
     const zip = extractZip(formData.zipFrom);
     if (zip.length === 5) {
+      let ignore = false;
       setLoadingFrom(true);
       fetch(`https://api.zippopotam.us/us/${zip}`)
         .then((res) => {
@@ -105,6 +112,7 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
           return res.json();
         })
         .then((data) => {
+          if (ignore) return;
           const place = data.places[0];
           setLocationFrom({ 
             city: place["place name"], 
@@ -113,8 +121,9 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
             lon: parseFloat(place.longitude)
           });
         })
-        .catch(() => setLocationFrom(null))
-        .finally(() => setLoadingFrom(false));
+        .catch(() => { if (!ignore) setLocationFrom(null); })
+        .finally(() => { if (!ignore) setLoadingFrom(false); });
+      return () => { ignore = true; };
     } else {
       setLocationFrom(null);
     }
@@ -123,6 +132,7 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
   useEffect(() => {
     const zip = extractZip(formData.zipTo);
     if (zip.length === 5) {
+      let ignore = false;
       setLoadingTo(true);
       fetch(`https://api.zippopotam.us/us/${zip}`)
         .then((res) => {
@@ -130,6 +140,7 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
           return res.json();
         })
         .then((data) => {
+          if (ignore) return;
           const place = data.places[0];
           setLocationTo({ 
             city: place["place name"], 
@@ -138,12 +149,34 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
             lon: parseFloat(place.longitude)
           });
         })
-        .catch(() => setLocationTo(null))
-        .finally(() => setLoadingTo(false));
+        .catch(() => { if (!ignore) setLocationTo(null); })
+        .finally(() => { if (!ignore) setLoadingTo(false); });
+      return () => { ignore = true; };
     } else {
       setLocationTo(null);
     }
   }, [formData.zipTo]);
+
+  useEffect(() => {
+    if (!locationFrom || !locationTo) {
+      setRouteMiles(null);
+      return;
+    }
+    let ignore = false;
+    const fallback = {
+      miles: Math.round(getDistanceMiles(locationFrom.lat, locationFrom.lon, locationTo.lat, locationTo.lon) * ROAD_FACTOR),
+      source: "estimate",
+    };
+    setLoadingMiles(true);
+    fetch(`/api/distance?from=${locationFrom.lat},${locationFrom.lon}&to=${locationTo.lat},${locationTo.lon}`)
+      .then((res) => (res.ok ? res.json() : fallback))
+      .then((data) => {
+        if (!ignore) setRouteMiles(typeof data?.miles === "number" ? data : fallback);
+      })
+      .catch(() => { if (!ignore) setRouteMiles(fallback); })
+      .finally(() => { if (!ignore) setLoadingMiles(false); });
+    return () => { ignore = true; };
+  }, [locationFrom, locationTo]);
 
   const fetchModels = async (make: string) => {
     if (!make || modelsCache[make] || fetchingModels[make]) return;
@@ -196,7 +229,8 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
       setIsSubmitting(true);
       let distanceMiles = 0;
       if (locationFrom && locationTo) {
-        distanceMiles = Math.floor(getDistanceMiles(locationFrom.lat, locationFrom.lon, locationTo.lat, locationTo.lon));
+        distanceMiles = routeMiles?.miles
+          ?? Math.round(getDistanceMiles(locationFrom.lat, locationFrom.lon, locationTo.lat, locationTo.lon) * ROAD_FACTOR);
       }
       try {
         const response = await fetch("/api/quote", {
@@ -427,6 +461,20 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
                   <ArrowDownUp className="w-4 h-4" />
                 </button>
               </div>
+
+              {(routeMiles || loadingMiles) && locationFrom && locationTo && (
+                <p className="-mt-4 mb-5 text-sm text-slate-600 flex items-center gap-1.5" aria-live="polite">
+                  <MapPin className="w-4 h-4 text-navy-700 shrink-0" aria-hidden="true" />
+                  {loadingMiles || !routeMiles ? (
+                    <span>{isEs ? "Calculando distancia por carretera..." : "Calculating road distance..."}</span>
+                  ) : (
+                    <span>
+                      <strong className="text-navy-900 tabular">≈ {routeMiles.miles.toLocaleString("en-US")} {isEs ? "millas por carretera" : "road miles"}</strong>
+                      {" · "}{locationFrom.city}, {locationFrom.state} → {locationTo.city}, {locationTo.state}
+                    </span>
+                  )}
+                </p>
+              )}
 
               {/* Transport Type */}
               <div className="flex justify-between items-center mb-4 bg-slate-50 p-3 rounded-xl border border-slate-200/80">
