@@ -1,6 +1,30 @@
 import React from "react";
 import { StateData } from "@/types/location";
+import Link from "next/link";
 import { HelpCircle, ChevronDown } from "lucide-react";
+import { ROUTE_PAGES } from "@/lib/routePages";
+
+// Phrases in FAQ answers that name another page. The answer text stays exactly
+// the same (it is also used in the FAQ schema); we only turn the phrase into a link.
+const PAGE_PHRASES: { pattern: string; href: string }[] = [
+  ...ROUTE_PAGES.map((r) => ({ pattern: `${r.from} to ${r.to} route page`, href: r.href })),
+  { pattern: "How to Avoid Car Shipping Scams", href: "/resources/how-to-avoid-car-shipping-scams" },
+];
+// Phrases are plain words and spaces, so they are safe to join into one pattern.
+const PHRASE_RE = new RegExp(`(${PAGE_PHRASES.map((p) => p.pattern).join("|")})`, "gi");
+
+function withPageLinks(text: string) {
+  return text.split(PHRASE_RE).map((part, i) => {
+    const hit = PAGE_PHRASES.find((p) => p.pattern.toLowerCase() === part.toLowerCase());
+    return hit ? (
+      <Link key={i} href={hit.href} className="font-semibold text-navy-900 underline decoration-signal decoration-2 underline-offset-2">
+        {part}
+      </Link>
+    ) : (
+      <React.Fragment key={i}>{part}</React.Fragment>
+    );
+  });
+}
 
 interface StateFAQProps {
   state: StateData;
@@ -34,7 +58,7 @@ export default function StateFAQ({ state }: StateFAQProps) {
                 <ChevronDown className="w-5 h-5 text-slate-400 group-open:rotate-180 transition-transform shrink-0 ml-2" />
               </summary>
               <p className="text-sm text-slate-600 leading-relaxed font-medium mt-3 pt-3 border-t border-slate-100">
-                {faq.answer}
+                {withPageLinks(faq.answer)}
               </p>
             </details>
           ))}

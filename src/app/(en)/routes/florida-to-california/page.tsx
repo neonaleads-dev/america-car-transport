@@ -24,6 +24,10 @@ export const metadata = {
 
 const ROUTE_FAQS = [
   {
+    q: "How much does it cost to ship a car from Florida to California?",
+    a: "Shipping a standard sedan from Florida to California costs about $1,000 to $1,800 on an open carrier and $1,500 to $2,500 in an enclosed trailer, for a trip of roughly 2,400 to 2,800 miles. Expedited pickup adds about 15 to 25%. Your exact price depends on the pickup and delivery ZIP codes, the vehicle size and the season; enter your ZIP codes in the quote form on this page for a price on your route."
+  },
+  {
     q: "How far is Florida from California by car transport?",
     a: "Between roughly 2,400 and 2,800 miles depending on your specific origin and destination cities, making this one of the longer domestic routes we service."
   },
@@ -92,6 +96,11 @@ export default function FloridaToCaliforniaRoutePage() {
       {
         "@type": "FAQPage",
         "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much does it cost to ship a car from Florida to California?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Shipping a standard sedan from Florida to California costs about $1,000 to $1,800 on an open carrier and $1,500 to $2,500 in an enclosed trailer, for a trip of roughly 2,400 to 2,800 miles. Expedited pickup adds about 15 to 25%. Your exact price depends on the pickup and delivery ZIP codes, the vehicle size and the season; enter your ZIP codes in the quote form on this page for a price on your route."}
+          },
           {
             "@type": "Question",
             "name": "How far is Florida from California by car transport?",

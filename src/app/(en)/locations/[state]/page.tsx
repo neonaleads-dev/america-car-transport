@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getStateBySlug, getAllStateSlugs } from "@/data/states";
 import StateHero from "@/components/location/StateHero";
+import StateRouteLinks from "@/components/location/StateRouteLinks";
 import StateQuickFacts from "@/components/location/StateQuickFacts";
 import StatePricingTable from "@/components/location/StatePricingTable";
 import StateConsiderations from "@/components/location/StateConsiderations";
@@ -72,6 +73,9 @@ export default function StatePage({ params }: StatePageProps) {
 
       {/* 1. Hero Section with Quote Calculator */}
       <StateHero state={stateData} />
+
+      {/* 1b. Direct links to this state's route guides (e.g. Florida to California) */}
+      <StateRouteLinks stateSlug={params.state} stateName={stateData.name} />
 
       {/* 2. Worked Pricing Matrix (Above the Fold) */}
       <StatePricingTable state={stateData} />
