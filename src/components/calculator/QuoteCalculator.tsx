@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { readLeadSource } from "@/components/analytics/LeadSourceTracker";
+import { pageview } from "@vercel/analytics";
 import { motion, AnimatePresence } from "framer-motion";
 import { MapPin, Flag, ArrowDownUp, Phone, Lock, CheckCircle2, Car, Calendar, Loader2, Plus, Trash2, X, User, Mail, AlertTriangle } from "lucide-react";
 
@@ -252,6 +253,12 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
           return;
         }
         setStep(4);
+        // Count successful quotes in Vercel Analytics (free plan has no custom
+        // events, so we record a virtual page view). Path = page the quote came from.
+        try {
+          const from = window.location.pathname === "/" ? "/home" : window.location.pathname;
+          pageview({ route: "/quote-submitted", path: `/quote-submitted${from}` });
+        } catch {}
       } catch (err: any) {
         console.error("Error dispatching quote lead:", err);
         setSubmitError(isEs ? "Error de red. Intente nuevamente o llame al (530) 725-5383." : "Network error. Please try again or call us at (530) 725-5383.");
