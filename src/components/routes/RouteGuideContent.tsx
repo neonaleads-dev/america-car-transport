@@ -6,7 +6,10 @@ import { type RouteGuide, vehicleRows } from "@/data/route-guides";
 // Shared content for shorter route pages: city pairs, coverage, service options,
 // cost by vehicle type, who ships on the route, and how the process works.
 // FAQs from the guide are merged into each page's own FAQ list and schema.
-export default function RouteGuideContent({ guide }: { guide: RouteGuide }) {
+// compact: used on route pages that also render <RouteInsights>. Hides the
+// generic blocks (coverage lists, service options, process steps) that read
+// the same on every route page apart from the state names.
+export default function RouteGuideContent({ guide, compact = false }: { guide: RouteGuide; compact?: boolean }) {
   const { from, to } = guide;
   return (
     <section className="py-16 bg-white border-t border-slate-200 font-sans">
@@ -42,6 +45,7 @@ export default function RouteGuideContent({ guide }: { guide: RouteGuide }) {
           </div>
         )}
 
+        {!compact && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6">
             <h2 className="text-xl font-black text-slate-900 mb-3">Shipping From Anywhere in {from}</h2>
@@ -56,6 +60,7 @@ export default function RouteGuideContent({ guide }: { guide: RouteGuide }) {
             </p>
           </div>
         </div>
+        )}
 
         <div>
           <h2 className="text-2xl md:text-3xl font-black text-slate-900 mb-4">Shipping Cost by Vehicle Type ({from} to {to})</h2>
@@ -84,6 +89,7 @@ export default function RouteGuideContent({ guide }: { guide: RouteGuide }) {
           </p>
         </div>
 
+        {!compact && (
         <div>
           <h2 className="text-2xl md:text-3xl font-black text-slate-900 mb-4">Transport Service Options for This Route</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -100,8 +106,9 @@ export default function RouteGuideContent({ guide }: { guide: RouteGuide }) {
             ))}
           </div>
         </div>
+        )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className={compact ? "" : "grid grid-cols-1 md:grid-cols-2 gap-8"}>
           <div>
             <h2 className="text-2xl font-black text-slate-900 mb-4">Who Ships on This Route</h2>
             <ul className="space-y-3 text-sm md:text-base text-slate-700 font-medium">
@@ -110,6 +117,7 @@ export default function RouteGuideContent({ guide }: { guide: RouteGuide }) {
               ))}
             </ul>
           </div>
+          {!compact && (
           <div>
             <h2 className="text-2xl font-black text-slate-900 mb-4">How the Process Works</h2>
             <ol className="space-y-3 text-sm md:text-base text-slate-700 font-medium list-decimal pl-5">
@@ -119,6 +127,7 @@ export default function RouteGuideContent({ guide }: { guide: RouteGuide }) {
               <li>Your car is delivered to your {to} address; check it before signing for delivery.</li>
             </ol>
           </div>
+          )}
         </div>
       </div>
     </section>

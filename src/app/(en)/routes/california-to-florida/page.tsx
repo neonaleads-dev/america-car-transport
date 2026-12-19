@@ -7,6 +7,7 @@ import AnimatedSection, { AnimatedCard } from "@/components/ui/AnimatedSection";
 import { ShieldCheck, MapPin, Clock, DollarSign, Train, AlertCircle, FileText, CheckCircle2, Phone, HelpCircle, ChevronDown, ExternalLink, ArrowRight } from "lucide-react";
 
 import SiteHeader from "@/components/layout/SiteHeader";
+import RouteInsights from "@/components/routes/RouteInsights";
 export const metadata = {
   title: "California to Florida Car Shipping | Cost & Transit Time",
   description: "Ship a car from California to Florida — real 2026 pricing, transit times, and answers to common questions. Zero upfront deposit. Get an instant quote.",
@@ -194,6 +195,9 @@ export default function CaliforniaToFloridaRoutePage() {
 
         </div>
       </section>
+
+      {/* Route-specific detail (unique to this route) */}
+      <RouteInsights slug="california-to-florida" />
 
       {/* Main Route Content */}
       <section className="py-16 bg-white border-b border-slate-200 font-sans">

@@ -3,12 +3,13 @@ import Metadata from "next";
 import Link from "next/link";
 import Footer from "@/components/ui/Footer";
 import RouteGuideContent from "@/components/routes/RouteGuideContent";
-import { routeGuides } from "@/data/route-guides";
+import { routeGuides, GENERIC_ROUTE_FAQ } from "@/data/route-guides";
 import QuoteCalculator from "@/components/calculator/QuoteCalculator";
 import AnimatedSection, { AnimatedCard } from "@/components/ui/AnimatedSection";
 import { ShieldCheck, Award, Clock, DollarSign, ArrowRight, ArrowLeftRight, CheckCircle2, Phone, HelpCircle, MapPin, Truck, ChevronDown, Lock } from "lucide-react";
 
 import SiteHeader from "@/components/layout/SiteHeader";
+import RouteInsights from "@/components/routes/RouteInsights";
 export const metadata = {
   title: "California to New York Car Shipping | Cost & Transit",
   description: "Ship a car from California to New York — real 2026 pricing, transit times, and FAQs. Zero upfront deposit, licensed and bonded. Get an instant quote.",
@@ -20,15 +21,15 @@ export const metadata = {
 const BASE_FAQS = [
   {
     question: "How much does it cost to ship a car from California to New York?",
-    answer: "Shipping a car from California to New York typically costs between $1,150 and $1,700 on open transport, reflecting this route's status as one of the longest coast-to-coast corridors in the country (~2,800 miles). Enclosed transport for luxury or classic vehicles runs 30–50% higher ($1,650 to $2,400)."
+    answer: "Shipping a car from California to New York typically costs $1,150 to $1,700 on an open carrier for a sedan. Los Angeles to New York City is about 2,800 road miles and San Francisco about 2,900. An enclosed trailer, which keeps winter road salt off the car on the last part of the trip, runs about $1,650 to $2,400."
   },
   {
     question: "How long does it take to ship a car from California to New York?",
-    answer: "Transit time from California to New York is typically 5 to 7 days once loaded. Carrier transit speed depends on driver hour-of-service regulations, weather conditions, and exact pickup/delivery locations."
+    answer: "Plan on 5 to 7 days once the car is loaded. Eastbound winter trips can take a day longer when snow closes I-80 over Donner Pass or in Wyoming and the carrier switches to the southern I-40 route."
   },
   {
     question: "Is it cheaper to drive or ship from California to New York?",
-    answer: "For a 2,800-mile cross-country route, shipping is almost always cheaper than driving. When you factor in $400+ in gas, 4-5 nights of hotels ($600+), meals, road tolls, and adding 2,800 miles of vehicle depreciation, driving costs well over $1,500—without accounting for lost working days."
+    answer: "Usually yes. Driving 2,800 miles from California to New York takes 5 or more days and means fuel, 4 to 5 hotel nights, meals, tolls on the New Jersey and New York approaches, and the wear on your car. That typically adds up to more than $1,500 before you count missed workdays."
   },
   {
     question: "Do I need to pay anything before my car is loaded onto the truck?",
@@ -36,7 +37,12 @@ const BASE_FAQS = [
   }
 ];
 
-const FAQS = [...BASE_FAQS, ...routeGuides["california-to-new-york"].faqs];
+// Generic, name-swapped questions are left out here; the route detail block
+// below carries this route's own questions.
+const FAQS = [
+  ...BASE_FAQS.filter((f) => !f.question.startsWith("Do I need to pay anything")),
+  ...routeGuides["california-to-new-york"].faqs.filter((f) => !GENERIC_ROUTE_FAQ.test(f.question)),
+];
 
 export default function CaliforniaToNewYorkRoutePage() {
   const schemaGraph = {
@@ -127,7 +133,7 @@ export default function CaliforniaToNewYorkRoutePage() {
             </h1>
 
             <p className="text-base md:text-lg text-slate-600 font-medium leading-relaxed max-w-xl mb-6">
-              One of the longest and most commonly shipped coast-to-coast routes in the nation. Real 2026 pricing for this ~2,789 mile corridor with fully bonded carriers and $0 deposit.
+              Moving east from Los Angeles, the Bay Area or San Diego? Your car crosses the country on I-80 or I-40 and arrives in New York City, Long Island or upstate New York, about 2,800 road miles from Los Angeles. Real 2026 prices below, with $0 deposit.
             </p>
 
             {/* Reverse Direction Link */}
@@ -167,6 +173,9 @@ export default function CaliforniaToNewYorkRoutePage() {
 
         </div>
       </section>
+
+      {/* Route-specific detail (unique to this route) */}
+      <RouteInsights slug="california-to-new-york" />
 
       {/* City-Pair Pricing Table */}
       <section className="py-16 bg-white border-b border-slate-200">
@@ -314,7 +323,7 @@ export default function CaliforniaToNewYorkRoutePage() {
       </section>
 
       {/* Global Footer */}
-      <RouteGuideContent guide={routeGuides["california-to-new-york"]} />
+      <RouteGuideContent guide={routeGuides["california-to-new-york"]} compact />
 
       <Footer />
     </main>

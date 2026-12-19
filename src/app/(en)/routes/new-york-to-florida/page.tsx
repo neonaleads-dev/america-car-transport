@@ -6,6 +6,7 @@ import AnimatedSection, { AnimatedCard } from "@/components/ui/AnimatedSection";
 import { ShieldCheck, MapPin, Clock, DollarSign, Train, AlertCircle, FileText, CheckCircle2, Phone, HelpCircle, ChevronDown, ExternalLink, ArrowRight } from "lucide-react";
 
 import SiteHeader from "@/components/layout/SiteHeader";
+import RouteInsights from "@/components/routes/RouteInsights";
 export const metadata = {
   title: "New York to Florida Car Transport | Cost, Time & Quotes — America Car Transport",
   description: "Ship your car from New York to Florida with licensed, insured carriers. Get an instant quote, compare open vs. enclosed rates, and see real transit times for this popular snowbird route.",
@@ -168,6 +169,9 @@ export default function NewYorkToFloridaRoutePage() {
         </div>
       </section>
 
+      {/* Route-specific detail (unique to this route) */}
+      <RouteInsights slug="new-york-to-florida" />
+
       <section className="py-16 bg-white border-b border-slate-200 font-sans">
         <div className="max-w-[1100px] mx-auto px-4 md:px-8 space-y-16">
           
@@ -323,42 +327,6 @@ export default function NewYorkToFloridaRoutePage() {
             </AnimatedSection>
           </article>
 
-          <article className="space-y-4">
-            <AnimatedSection direction="up">
-              <h2 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight">
-                Transport Service Options for This Route
-              </h2>
-              <p className="text-slate-600 text-sm md:text-base leading-relaxed font-medium">
-                All standard transport types are available for New York to Florida shipments, with door-to-door service included on most quotes at no extra charge.
-              </p>
-              <ul className="space-y-2.5 text-xs md:text-sm text-slate-700 font-medium mt-4">
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span><strong>Open Transport</strong> — the standard, most affordable option, used for the majority of NY-FL shipments (<Link href="/services/open-auto-transport" className="text-blue-600 underline font-bold">Open Transport</Link>)</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span><strong>Enclosed Transport</strong> — recommended for classic, luxury, or exotic vehicles; full weather and road-debris protection (<Link href="/services/enclosed-auto-transport" className="text-blue-600 underline font-bold">Enclosed Transport</Link>)</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span><strong>Door-to-Door Delivery</strong> — pickup and drop-off at your exact addresses, the default for this route (<Link href="/services/door-to-door-transport" className="text-blue-600 underline font-bold">Door-to-Door Transport</Link>)</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span><strong>Terminal-to-Terminal</strong> — a lower-cost alternative if you can drop off and collect from a depot (<Link href="/services/terminal-to-terminal-shipping" className="text-blue-600 underline font-bold">Terminal-to-Terminal Shipping</Link>)</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span><strong>Expedited Shipping</strong> — priority dispatch for time-sensitive moves, common for last-minute relocations or PCS orders</span>
-                </li>
-              </ul>
-              <p className="text-slate-600 text-sm md:text-base leading-relaxed font-medium mt-4">
-                Guaranteed pickup-date service is available on this corridor for an additional fee — ask your booking agent if your move has a hard deadline.
-              </p>
-            </AnimatedSection>
-          </article>
-
           <article className="space-y-6">
             <AnimatedSection direction="up">
               <h2 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight">
@@ -456,55 +424,6 @@ export default function NewYorkToFloridaRoutePage() {
               <p className="text-slate-600 text-sm md:text-base leading-relaxed font-medium mt-4">
                 Whatever your situation, the process and pricing above apply the same way — reach out if your move has specific timing constraints and we&apos;ll flag the right service tier.
               </p>
-            </AnimatedSection>
-          </article>
-
-          <article className="space-y-4">
-            <AnimatedSection direction="up">
-              <h2 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight">
-                How the Process Works
-              </h2>
-              <ul className="space-y-2.5 text-xs md:text-sm text-slate-700 font-medium mt-4">
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span><strong>Get your instant quote</strong> — enter your pickup/delivery ZIP codes, vehicle details, and preferred transport type using our <Link href="/tools/car-shipping-cost-calculator" className="text-blue-600 underline font-bold">Cost Calculator</Link>. No email required.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span><strong>Book with zero upfront deposit</strong> — confirm your pickup window; no payment is due until your vehicle is dispatched.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span><strong>Vehicle inspection at pickup</strong> — your driver documents your vehicle&apos;s condition before loading, which becomes your reference point at delivery.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span><strong>Transit and tracking</strong> — most customers can track shipment status throughout the 3–6 day transit window.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span><strong>Delivery and final inspection</strong> — your vehicle is delivered directly to your Florida address, with a final walk-around inspection against the pickup documentation.</span>
-                </li>
-              </ul>
-              <p className="text-slate-900 text-lg font-bold mt-6">What to know before booking:</p>
-              <ul className="space-y-2.5 text-xs md:text-sm text-slate-700 font-medium mt-4">
-                <li className="flex items-start gap-2">
-                  <AlertCircle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-                  <span>You may keep up to 100 lbs of personal items in the trunk or cargo area, secured in a box or bag — but these items aren&apos;t covered by cargo insurance, and hazardous materials, firearms, and illegal items are never permitted.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <AlertCircle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-                  <span>Cargo insurance is included on every shipment — $100,000 coverage on open carriers, $500,000 on enclosed carriers — with no separate line-item cost to you.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <AlertCircle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-                  <span>A car with expired registration can still be shipped, since it&apos;s being transported, not driven — but confirm your Florida registration timeline separately, as this route doesn&apos;t affect DMV requirements.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <AlertCircle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-                  <span>Leased vehicles can be shipped, though some leasing companies require notice or authorization — check your lease agreement or contact your leasing company before booking if you&apos;re unsure.</span>
-                </li>
-              </ul>
             </AnimatedSection>
           </article>
 

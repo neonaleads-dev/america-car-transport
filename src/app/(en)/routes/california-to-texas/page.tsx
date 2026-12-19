@@ -3,12 +3,13 @@ import Metadata from "next";
 import Link from "next/link";
 import Footer from "@/components/ui/Footer";
 import RouteGuideContent from "@/components/routes/RouteGuideContent";
-import { routeGuides } from "@/data/route-guides";
+import { routeGuides, GENERIC_ROUTE_FAQ } from "@/data/route-guides";
 import QuoteCalculator from "@/components/calculator/QuoteCalculator";
 import AnimatedSection, { AnimatedCard } from "@/components/ui/AnimatedSection";
 import { ShieldCheck, Award, Clock, DollarSign, ArrowRight, ArrowLeftRight, CheckCircle2, Phone, HelpCircle, MapPin, Truck, ChevronDown, Lock } from "lucide-react";
 
 import SiteHeader from "@/components/layout/SiteHeader";
+import RouteInsights from "@/components/routes/RouteInsights";
 export const metadata = {
   title: "California to Texas Car Shipping | Cost & Transit | America Car Transport",
   description: "Ship a car from California to Texas — real 2026 pricing, transit times, and FAQs. Zero upfront deposit, fully licensed and bonded. Get an instant quote.",
@@ -20,15 +21,15 @@ export const metadata = {
 const BASE_FAQS = [
   {
     question: "How much does it cost to ship a car from California to Texas?",
-    answer: "Shipping a car from California to Texas typically costs between $950 and $1,400 on open transport. Enclosed transport for luxury or classic vehicles runs 30–50% higher ($1,350 to $1,950). Rates vary depending on exact city pairs, vehicle size, and seasonal carrier demand."
+    answer: "Shipping a car from California to Texas typically costs $950 to $1,400 on an open carrier for a sedan. Los Angeles to Dallas is about 1,440 road miles and San Diego to Austin about 1,300. Enclosed transport runs about $1,350 to $1,950. Your price depends on the exact cities, the vehicle and the season."
   },
   {
     question: "How long does it take to ship a car from California to Texas?",
-    answer: "Transit time from California to Texas is typically 3 to 5 days once dispatched. The I-10 and I-40 corridors are among the busiest carrier routes in the nation, ensuring fast pickup and reliable delivery schedules."
+    answer: "Usually 3 to 5 days once the car is picked up. Eastbound carriers leave Southern California on I-10 and split toward Dallas on I-20 or continue to San Antonio and Houston."
   },
   {
     question: "Is it cheaper to ship from California to Texas than other cross-country routes?",
-    answer: "Yes. Per mile, the California to Texas corridor offers some of the most competitive auto transport rates in North America due to high carrier availability and balanced two-way freight volume."
+    answer: "Generally yes. So many people move from California to Texas that eastbound trucks run full and frequently, which keeps the price per mile competitive. Booking one to two weeks ahead, especially in summer, gets the best pickup dates."
   },
   {
     question: "Do I need to pay anything before my car is loaded onto the truck?",
@@ -36,7 +37,12 @@ const BASE_FAQS = [
   }
 ];
 
-const FAQS = [...BASE_FAQS, ...routeGuides["california-to-texas"].faqs];
+// Generic, name-swapped questions are left out here; the route detail block
+// below carries this route's own questions.
+const FAQS = [
+  ...BASE_FAQS.filter((f) => !f.question.startsWith("Do I need to pay anything")),
+  ...routeGuides["california-to-texas"].faqs.filter((f) => !GENERIC_ROUTE_FAQ.test(f.question)),
+];
 
 export default function CaliforniaToTexasRoutePage() {
   const schemaGraph = {
@@ -127,7 +133,7 @@ export default function CaliforniaToTexasRoutePage() {
             </h1>
 
             <p className="text-base md:text-lg text-slate-600 font-medium leading-relaxed max-w-xl mb-6">
-              Moving a vehicle from California to Texas? Ship safely across this ~1,400–1,550 mile corridor with bonded carriers, $100K+ cargo insurance, and zero upfront deposit.
+              Moving from Los Angeles, the Bay Area or San Diego to Dallas, Houston, Austin or San Antonio? This is one of the busiest relocation corridors in the country, about 1,440 road miles from Los Angeles to Dallas on I-10, I-20 or I-40. Real 2026 prices below, with $0 deposit.
             </p>
 
             {/* Reverse Direction Link */}
@@ -167,6 +173,9 @@ export default function CaliforniaToTexasRoutePage() {
 
         </div>
       </section>
+
+      {/* Route-specific detail (unique to this route) */}
+      <RouteInsights slug="california-to-texas" />
 
       {/* City-Pair Pricing Table */}
       <section className="py-16 bg-white border-b border-slate-200">
@@ -314,7 +323,7 @@ export default function CaliforniaToTexasRoutePage() {
       </section>
 
       {/* Global Footer */}
-      <RouteGuideContent guide={routeGuides["california-to-texas"]} />
+      <RouteGuideContent guide={routeGuides["california-to-texas"]} compact />
 
       <Footer />
     </main>

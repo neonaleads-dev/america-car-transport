@@ -29,6 +29,10 @@ export function vehicleRows(g: RouteGuide) {
   ];
 }
 
+// FAQs that read the same on every route page apart from the state names.
+// Route pages with <RouteInsights> drop these and keep the route-specific ones.
+export const GENERIC_ROUTE_FAQ = /^(How much does it cost to ship an SUV or pickup truck|Should I choose open or enclosed transport|Do you offer door-to-door car shipping|What do I need to ship my car|Do I need to pay a deposit to book)/;
+
 function commonFaqs(g: Omit<RouteGuide, "faqs">) {
   return [
     {

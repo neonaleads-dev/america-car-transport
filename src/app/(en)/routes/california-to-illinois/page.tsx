@@ -3,12 +3,13 @@ import Metadata from "next";
 import Link from "next/link";
 import Footer from "@/components/ui/Footer";
 import RouteGuideContent from "@/components/routes/RouteGuideContent";
-import { routeGuides } from "@/data/route-guides";
+import { routeGuides, GENERIC_ROUTE_FAQ } from "@/data/route-guides";
 import QuoteCalculator from "@/components/calculator/QuoteCalculator";
 import AnimatedSection, { AnimatedCard } from "@/components/ui/AnimatedSection";
 import { ShieldCheck, Award, Clock, DollarSign, ArrowRight, ArrowLeftRight, CheckCircle2, Phone, HelpCircle, MapPin, Truck, ChevronDown, Lock } from "lucide-react";
 
 import SiteHeader from "@/components/layout/SiteHeader";
+import RouteInsights from "@/components/routes/RouteInsights";
 export const metadata = {
   title: "California to Illinois Car Shipping | Cost & Transit",
   description: "Ship a car from California to Illinois (Chicago) — real 2026 pricing, transit times, and FAQs. Zero upfront deposit. Get an instant quote.",
@@ -36,7 +37,12 @@ const BASE_FAQS = [
   }
 ];
 
-const FAQS = [...BASE_FAQS, ...routeGuides["california-to-illinois"].faqs];
+// Generic, name-swapped questions are left out here; the route detail block
+// below carries this route's own questions.
+const FAQS = [
+  ...BASE_FAQS.filter((f) => !f.question.startsWith("Do I need to pay anything")),
+  ...routeGuides["california-to-illinois"].faqs.filter((f) => !GENERIC_ROUTE_FAQ.test(f.question)),
+];
 
 export default function CaliforniaToIllinoisRoutePage() {
   const schemaGraph = {
@@ -159,6 +165,9 @@ export default function CaliforniaToIllinoisRoutePage() {
 
         </div>
       </section>
+
+      {/* Route-specific detail (unique to this route) */}
+      <RouteInsights slug="california-to-illinois" />
 
       {/* City-Pair Pricing Table */}
       <section className="py-16 bg-white border-b border-slate-200">
@@ -324,7 +333,7 @@ export default function CaliforniaToIllinoisRoutePage() {
       </section>
 
       {/* Global Footer */}
-      <RouteGuideContent guide={routeGuides["california-to-illinois"]} />
+      <RouteGuideContent guide={routeGuides["california-to-illinois"]} compact />
 
       <Footer />
     </main>
