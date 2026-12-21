@@ -210,7 +210,7 @@ export default function SpanishInterstateTransportPage() {
 
             {/* Embedded Quote Calculator */}
             <div id="calculator-widget" className="lg:col-span-6 xl:col-span-5 flex justify-center lg:justify-end">
-              <QuoteCalculator />
+              <QuoteCalculator lang="es" />
             </div>
           </div>
         </section>

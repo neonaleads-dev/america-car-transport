@@ -101,7 +101,7 @@ export default function SpanishHomePage() {
           </div>
 
           <div className="lg:col-span-6 xl:col-span-5 flex justify-center lg:justify-end">
-            <QuoteCalculator />
+            <QuoteCalculator lang="es" />
           </div>
 
         </div>
