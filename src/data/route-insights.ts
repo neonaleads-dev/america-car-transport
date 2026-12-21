@@ -387,4 +387,129 @@ export const routeInsights: Record<string, RouteInsight> = {
       },
     ],
   },
+
+  "california-to-north-carolina": {
+    from: "California",
+    to: "North Carolina",
+    pairs: [
+      { from: "Los Angeles", to: "Charlotte", miles: 2414 },
+      { from: "Los Angeles", to: "Raleigh", miles: 2551 },
+      { from: "San Diego", to: "Fayetteville", miles: 2515 },
+      { from: "San Francisco", to: "Charlotte", miles: 2712 },
+      { from: "Sacramento", to: "Wilmington", miles: 2892 },
+    ],
+    highways:
+      "Interstate 40 starts in Barstow, California and ends in Wilmington, North Carolina, so most carriers on this route stay on one highway for almost the whole trip. Loads from Los Angeles join it at Barstow by way of I-15; Bay Area and Sacramento loads come down I-5 or CA-99 to Bakersfield and cross to Barstow on CA-58. From there the truck crosses Arizona, New Mexico, the Texas Panhandle, Oklahoma, Arkansas and Tennessee before entering North Carolina near Asheville.",
+    road:
+      "In winter, snow and ice can slow trucks on the high desert around Flagstaff (about 7,000 feet) and Albuquerque. In summer the Mojave and western Arizona are very hot, which is hard on tires and batteries. Near the Tennessee line, the I-40 section through the Pigeon River Gorge was badly damaged by Hurricane Helene in 2024 and has had long repair work and lane closures, so some drivers detour on I-26 or I-81 into western North Carolina.",
+    season:
+      "Summer is the busiest time, when families relocate and military households change duty stations. Late winter and early spring are usually the easiest months to book. Moves from California to Charlotte and the Raleigh-Durham area stay steady all year because of job relocations.",
+    pickup: {
+      title: "Pickup in California",
+      text:
+        "A full-size carrier cannot get down many streets in Los Angeles, San Francisco and older parts of San Diego. The driver usually meets you at a wide street or a large lot nearby. Pickups near Camp Pendleton and the San Diego naval bases are often arranged just outside the gate.",
+    },
+    delivery: {
+      title: "Delivery in North Carolina",
+      text:
+        "Suburbs around Charlotte and Raleigh are mostly easy for big trucks, but many newer subdivisions have HOA rules about large vehicles. In the mountains around Asheville and Boone, narrow and steep roads can mean meeting the driver at a nearby lot. Deliveries to Fort Bragg and Camp Lejeune are usually made off base.",
+    },
+    paperwork:
+      "North Carolina gives new residents 30 days to title and register a car. You need North Carolina liability insurance before you register, and the title application must be notarized. Most cars also need a yearly North Carolina safety inspection, and an emissions inspection in the more populated counties.",
+    faqs: [
+      {
+        question: "Do carriers really use I-40 the whole way?",
+        answer:
+          "Most do. I-40 runs from Barstow, California to Wilmington, North Carolina, so it is the most direct line for this move. Drivers may leave it for a short detour because of weather, road work in the Pigeon River Gorge, or other cars they are picking up on the way.",
+      },
+      {
+        question: "Can you ship my car for a PCS move to Fort Bragg or Camp Lejeune?",
+        answer:
+          "Yes. Many of our California to North Carolina shipments are military moves from Camp Pendleton, Twentynine Palms or the San Diego bases. Tell us your report date when you book, and the driver will plan to meet you just outside the base.",
+      },
+    ],
+  },
+
+  "north-carolina-to-california": {
+    from: "North Carolina",
+    to: "California",
+    pairs: [
+      { from: "Charlotte", to: "Los Angeles", miles: 2415 },
+      { from: "Fayetteville", to: "San Diego", miles: 2516 },
+      { from: "Asheville", to: "Sacramento", miles: 2600 },
+      { from: "Raleigh", to: "San Francisco", miles: 2849 },
+    ],
+    highways:
+      "Westbound carriers usually take I-40 the whole way, from North Carolina through Tennessee, Arkansas, Oklahoma, the Texas Panhandle, New Mexico and Arizona into California at Needles. Southern California loads continue to Barstow and take I-15 toward Los Angeles or San Diego. Bay Area and Sacramento loads cross to Bakersfield on CA-58 and go north on I-5 or CA-99.",
+    road:
+      "The climb from Albuquerque to Flagstaff gets snow and ice in winter, and the desert between Kingman and Barstow is very hot in July and August. Right after the truck enters California at Needles it passes a state agricultural inspection station, where officers can ask about fruit, plants and soil, so leave those out of the car.",
+    season:
+      "Summer brings the most westbound moves, from military duty station changes and job relocations to Southern California and the Bay Area. Winter is often easier to book but can add a day for weather in New Mexico and Arizona.",
+    pickup: {
+      title: "Pickup in North Carolina",
+      text:
+        "Most homes around Charlotte, Raleigh, Greensboro and Wilmington are easy to reach. In the mountains of western North Carolina, steep driveways and narrow roads may mean meeting the driver in town. For pickups at Fort Bragg or Camp Lejeune, plan to meet the driver outside the gate.",
+    },
+    delivery: {
+      title: "Delivery in California",
+      text:
+        "In dense parts of Los Angeles and San Francisco, and on the steep streets of the Bay Area, the driver may ask to meet at a wide street or a large lot nearby. Have someone ready at delivery to check the car against the pickup inspection report.",
+    },
+    paperwork:
+      "California asks new residents to register their car within 20 days. Most cars coming from another state need a California smog check and a vehicle verification before they get California plates, and the car has to meet California emissions standards.",
+    faqs: [
+      {
+        question: "Why does the truck stop at the California border?",
+        answer:
+          "California runs agricultural inspection stations on the main highways into the state, including I-40 near Needles. Officers check for fruit, plants and soil that could carry pests. Leave those out of the car and the stop is usually quick.",
+      },
+      {
+        question: "Will my car need a smog check when it gets to California?",
+        answer:
+          "Most likely. California requires a smog check for most cars coming from another state before their first California registration. Electric cars and some very old cars are exempt. The DMV also does a quick vehicle verification.",
+      },
+    ],
+  },
+
+  "wisconsin-to-florida": {
+    from: "Wisconsin",
+    to: "Florida",
+    pairs: [
+      { from: "Milwaukee", to: "Orlando", miles: 1213 },
+      { from: "Madison", to: "Tampa", miles: 1321 },
+      { from: "Milwaukee", to: "Naples", miles: 1389 },
+      { from: "Milwaukee", to: "Miami", miles: 1437 },
+      { from: "Green Bay", to: "Fort Myers", miles: 1462 },
+    ],
+    highways:
+      "Most carriers head south on I-94 from Milwaukee (or I-90 and I-39 from Madison) to Chicago, then take I-65 through Indiana and Kentucky to Nashville. From there the usual path is I-24 to Chattanooga and I-75 through Atlanta into Florida, which leads straight to Tampa, Sarasota, Fort Myers and Naples. Loads for Orlando and Miami switch to Florida's Turnpike or I-95 near the end.",
+    road:
+      "Wisconsin winters are the biggest factor. Snow and ice from November to March can push a pickup back a day or two, and road salt coats the car, so a wash after delivery is a good idea. The traffic around Chicago and Atlanta adds hours, and between June and November a tropical storm in Florida can hold a delivery until roads reopen.",
+    season:
+      "This is a snowbird route. Southbound demand is highest from October through December, when Wisconsin retirees head to Florida for the winter, and trucks going south fill up first. The return trip north is busiest from March through May. Booking two to three weeks ahead in the fall gives you the best choice of carriers.",
+    pickup: {
+      title: "Pickup in Wisconsin",
+      text:
+        "Long rural driveways and narrow country roads can be hard for a big carrier, so the driver may meet you at the end of the road or a nearby lot. In winter, keep your driveway plowed and the car free of snow and ice so the driver can do the inspection.",
+    },
+    delivery: {
+      title: "Delivery in Florida",
+      text:
+        "Many retirement communities, such as The Villages and gated communities around Naples, Fort Myers and Sarasota, do not let large trucks inside. The driver usually meets you at the gate or a nearby lot. Tell us about gate rules when you book.",
+    },
+    paperwork:
+      "If you only spend the winter in Florida and keep your Wisconsin residency, you can keep your Wisconsin plates. Once you become a Florida resident (for example, you take a job there, enroll children in school or live there more than six months in a row), you have 10 days to get a Florida title and registration. A car titled in another state needs a VIN verification (form HSMV 82042).",
+    faqs: [
+      {
+        question: "Do I need Florida plates if I only stay for the winter?",
+        answer:
+          "No. Seasonal visitors who keep their Wisconsin residency can keep Wisconsin registration and insurance. You need a Florida title and plates only after you become a Florida resident.",
+      },
+      {
+        question: "Can you ship my car back to Wisconsin in the spring?",
+        answer:
+          "Yes. Many snowbirds book the trip south in the fall and the return north in March, April or May. Booking each leg one to two weeks ahead helps, since both directions get busy in season.",
+      },
+    ],
+  },
 };

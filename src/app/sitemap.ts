@@ -186,6 +186,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "illinois-to-florida",
     "texas-to-florida",
     "texas-to-new-york",
+    "california-to-north-carolina",
+    "north-carolina-to-california",
+    "wisconsin-to-florida",
   ].map((slug) => ({
     url: `${baseUrl}/routes/${slug}`,
     changeFrequency: "weekly" as const,

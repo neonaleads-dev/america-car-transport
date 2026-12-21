@@ -135,6 +135,39 @@ const POPULAR_ROUTES = [
     "href": "/routes/texas-to-california",
     "badge": "Snowbird Route",
     "badgeColor": "bg-purple-600"
+  },
+  {
+    "title": "California to North Carolina Car Shipping",
+    "origin": "California",
+    "dest": "North Carolina",
+    "miles": "2,400–2,900 mi",
+    "time": "5 – 8 days",
+    "cost": "$1,050 – $1,700",
+    "href": "/routes/california-to-north-carolina",
+    "badge": "I-40 Route",
+    "badgeColor": "bg-blue-600"
+  },
+  {
+    "title": "North Carolina to California Car Shipping",
+    "origin": "North Carolina",
+    "dest": "California",
+    "miles": "2,400–2,900 mi",
+    "time": "5 – 8 days",
+    "cost": "$1,050 – $1,700",
+    "href": "/routes/north-carolina-to-california",
+    "badge": "Military Moves",
+    "badgeColor": "bg-blue-600"
+  },
+  {
+    "title": "Wisconsin to Florida Car Shipping",
+    "origin": "Wisconsin",
+    "dest": "Florida",
+    "miles": "1,200–1,460 mi",
+    "time": "3 – 5 days",
+    "cost": "$700 – $1,150",
+    "href": "/routes/wisconsin-to-florida",
+    "badge": "Snowbird Route",
+    "badgeColor": "bg-purple-600"
   }
 ];
 

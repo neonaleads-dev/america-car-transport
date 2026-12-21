@@ -3,6 +3,7 @@
 export const ROUTE_PAGE_SLUGS = [
   "california-to-florida",
   "california-to-illinois",
+  "california-to-north-carolina",
   "california-to-new-york",
   "california-to-texas",
   "california-to-washington",
@@ -14,9 +15,11 @@ export const ROUTE_PAGE_SLUGS = [
   "illinois-to-florida",
   "new-york-to-california",
   "new-york-to-florida",
+  "north-carolina-to-california",
   "texas-to-california",
   "texas-to-florida",
   "texas-to-new-york",
+  "wisconsin-to-florida",
 ] as const;
 
 const titleCase = (slug: string) =>
