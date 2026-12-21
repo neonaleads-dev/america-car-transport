@@ -27,9 +27,9 @@ export const californiaData: CaliforniaStateData = {
   slug: "california",
   abbreviation: "CA",
   heroTitle: "California Car Shipping: Auto Transport To and From the Golden State",
-  heroSubtitle: "Real 2026 pricing, coverage across California's major cities, and answers to the questions Californians actually ask before booking.",
-  metaTitle: "California Car Shipping | Auto Transport Quotes & Rates",
-  metaDescription: "Ship your car to or from California with America Car Transport. Real 2026 pricing, top CA routes and cities, zero upfront deposit. Get an instant quote.",
+  heroSubtitle: "Free car shipping quotes for moves to and from Los Angeles, San Diego, the Bay Area and Sacramento, with door-to-door pickup, licensed carriers and no upfront deposit.",
+  metaTitle: "California Car Shipping Quotes | CA Auto Transport 2026",
+  metaDescription: "Free California car shipping quotes in 30 seconds. Auto transport to and from LA, San Diego, the Bay Area and Sacramento. Licensed carriers, no deposit.",
   canonical: "https://www.americacartransport.com/locations/california",
   
   population: "39.0 Million",
@@ -138,7 +138,7 @@ export const californiaData: CaliforniaStateData = {
     },
     {
       question: "How much does it cost to ship a car from Florida to California?",
-      answer: "Shipping a standard sedan from Florida to California on open transport typically costs $1,050 to $1,600 for this roughly 2,500 to 2,700-mile cross-country route — for example, Miami to Los Angeles runs about $1,100 to $1,600, and Orlando to San Diego about $1,050 to $1,500. Enclosed transport usually costs $1,700 to $2,400. Transit takes about 5 to 7 days once the car is picked up. Prices rise during summer and are often lower in late winter and early spring. See our Florida to California route page for city-by-city details, or get an exact price for your ZIP codes with the quote calculator above."
+      answer: "Most Florida to California shipments cost about $1,000 to $1,800 on an open carrier and take 6 to 10 days. Prices, transit times and seasonal tips for this route are on our Florida to California route page."
     },
     {
       question: "How much does it cost to ship a car from Hawaii to California?",

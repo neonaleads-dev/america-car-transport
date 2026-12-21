@@ -8,14 +8,14 @@ import { ShieldCheck, MapPin, Clock, DollarSign, Train, AlertCircle, FileText, C
 import SiteHeader from "@/components/layout/SiteHeader";
 export const metadata = {
   title: "Ship a Car from Florida to California | Cost & Transit 2026",
-  description: "Ship your car from Florida to California with licensed, insured carriers. Get an instant quote, compare open vs. enclosed rates, and see real transit times for this popular cross-country route.",
+  description: "Ship a car from Florida to California: about $1,000–$1,800 on an open carrier, 6–10 days door to door. Licensed carriers, no deposit. Free quote.",
   alternates: {
     canonical: "https://www.americacartransport.com/routes/florida-to-california",
   },
   openGraph: {
     images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "America Car Transport car shipping" }],
     title: "Ship a Car from Florida to California | Cost & Transit 2026",
-    description: "Ship your car from Florida to California with licensed, insured carriers. Get an instant quote, compare open vs. enclosed rates, and see real transit times for this popular cross-country route.",
+    description: "Ship a car from Florida to California: about $1,000–$1,800 on an open carrier, 6–10 days door to door. Licensed carriers, no deposit. Free quote.",
     url: "https://www.americacartransport.com/routes/florida-to-california",
     siteName: "America Car Transport",
     type: "website",
