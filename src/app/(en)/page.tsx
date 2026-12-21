@@ -2,7 +2,7 @@ import HomeClient from "./page.client";
 
 export const metadata = {
   title: "America Car Transport | Nationwide Car Shipping & Auto Transport",
-  description: "America Car Transport ships cars nationwide between all 50 states. Free car shipping quotes, open and enclosed auto transport, door-to-door, no upfront deposit.",
+  description: "Ship your car between any two U.S. states. Free quote in 30 seconds from a licensed, insured carrier network. Door-to-door pickup, no upfront deposit.",
   alternates: {
     canonical: "https://www.americacartransport.com",
     languages: {

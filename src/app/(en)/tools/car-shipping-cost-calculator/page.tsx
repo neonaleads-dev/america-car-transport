@@ -8,7 +8,7 @@ import CalculatorSEOContent from "@/components/calculator/CalculatorSEOContent";
 import SiteHeader from "@/components/layout/SiteHeader";
 export const metadata = {
   title: "Car Shipping Cost Calculator | Instant Quote, No Email",
-  description: "Calculate your car shipping cost instantly — no email required. See real 2026 pricing by distance, vehicle, and transport type. Free, accurate estimate.",
+  description: "See typical 2026 car shipping costs by distance and vehicle, then request your free quote in 30 seconds. Real road miles, open or enclosed, no deposit.",
   alternates: {
     canonical: "https://www.americacartransport.com/tools/car-shipping-cost-calculator",
   },

@@ -9,7 +9,7 @@ import { Phone, DollarSign, ShieldCheck, CheckCircle2, ArrowRight, Truck, Calcul
 import SiteHeader from "@/components/layout/SiteHeader";
 export const metadata = {
   title: "¿Cuánto Cuesta Enviar un Carro en EE.UU.? (Guía de Precios 2026)",
-  description: "Descubra cuánto cuesta enviar un carro de estado a estado en EE.UU. Tablas de precios por milla 2026, ajuste por tipo de vehículo y cotización gratis.",
+  description: "¿Cuánto cuesta trasladar un carro de un estado a otro? Entre $500 y $1,600 en la mayoría de rutas. Vea precios por milla 2026 y pida su cotización gratis.",
   alternates: {
     canonical: "https://www.americacartransport.com/es/cuanto-cuesta-enviar-un-carro",
     languages: {

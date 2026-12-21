@@ -16,6 +16,7 @@ const archivo = Archivo({
 import StructuredData from "@/components/seo/StructuredData";
 import { Analytics } from "@vercel/analytics/next";
 import LeadSourceTracker from "@/components/analytics/LeadSourceTracker";
+import CallTracker from "@/components/analytics/CallTracker";
 import dynamic from "next/dynamic";
 const GSAPScrollAnimations = dynamic(() => import("@/components/animation/GSAPScrollAnimations"), { ssr: false });
 
@@ -61,6 +62,7 @@ export default function EsLayout({
             {children}
           </div>
         <LeadSourceTracker />
+        <CallTracker />
         <Analytics />
       </body>
     </html>

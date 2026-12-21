@@ -8,7 +8,7 @@ import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import SiteHeader from "@/components/layout/SiteHeader";
 export const metadata = {
   title: "Calculadora de Costos de Envío de Autos | Cotización Gratis en Español 2026",
-  description: "Calcule el costo exacto de enviar su automóvil entre cualquier estado en EE.UU. Tarifas por milla 2026, sin depósito inicial, 100% en español.",
+  description: "Vea costos típicos 2026 para enviar su carro entre estados y pida su cotización gratis en 30 segundos. Millas reales, abierto o cerrado, sin depósito.",
   alternates: {
     canonical: "https://www.americacartransport.com/es/calculadora",
     languages: {

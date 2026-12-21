@@ -13,7 +13,7 @@ import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import SiteHeader from "@/components/layout/SiteHeader";
 export const metadata = {
   title: "Transporte de Autos en Estados Unidos | Cotización Gratis Sin Correo - America Car Transport",
-  description: "Transporte de autos y vehículos de estado a estado en EE.UU. Cotización instantánea sin dar tu correo ni teléfono. Transportistas con licencia USDOT/MC, seguro de carga incluido y servicio puerta a puerta. Evita estafas — compara antes de contratar.",
+  description: "Transporte de autos entre estados en EE.UU.: cotización gratis en 30 segundos, transportistas con licencia y seguro, servicio puerta a puerta y sin depósito.",
   alternates: {
     canonical: "https://www.americacartransport.com/es/transporte-de-autos-estados-unidos",
     languages: {

@@ -11,7 +11,7 @@ import { Phone, MapPin, Truck } from "lucide-react";
 import SiteHeader from "@/components/layout/SiteHeader";
 export const metadata = {
   title: "Transporte de Carro Entre Estados en Estados Unidos | Servicio Licenciado",
-  description: "Cómo enviar un carro dentro de EE.UU.: precios entre estados ($500–$1,600), documentos necesarios y tiempos de tránsito. Cotización gratis en español, sin depósito.",
+  description: "¿Qué papeles necesita para mover un carro entre estados? Título o registro, seguro e ID. Precios de $500 a $1,600, tiempos de tránsito y cotización gratis.",
   alternates: {
     canonical: "https://www.americacartransport.com/es/transporte-de-carros-entre-estados",
     languages: {
