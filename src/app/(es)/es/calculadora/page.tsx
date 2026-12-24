@@ -95,9 +95,9 @@ export default function SpanishCalculatorPage() {
 
       {/* Calculator Main Section */}
       <section className="py-12 md:py-20 bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-white border-b border-slate-800 px-4 md:px-8 lg:px-24">
-        <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 lg:gap-x-12 items-center">
           
-          <div className="lg:col-span-6 xl:col-span-7 space-y-6">
+          <div className="lg:col-span-6 xl:col-span-7 lg:self-end space-y-4 md:space-y-6">
             <p className="act-eyebrow !text-navy-200 !mb-0">Calculadora de Tarifas Garantizadas 2026</p>
 
             <h1 className="text-3xl md:text-5xl font-black leading-tight tracking-tight">
@@ -108,6 +108,13 @@ export default function SpanishCalculatorPage() {
               Obtenga una cotización exacta e instantánea para transportar su vehículo de estado a estado. Sin depósitos anticipados y con atención 100% en español.
             </p>
 
+          </div>
+
+          <div className="lg:col-span-6 xl:col-span-5 lg:row-span-2 flex justify-center lg:justify-end">
+            <QuoteCalculator lang="es" />
+          </div>
+
+          <div className="lg:col-span-6 xl:col-span-7 lg:self-start">
             <div className="bg-slate-900/90 p-5 rounded-2xl border border-slate-800 space-y-3">
               <div className="flex items-center gap-3 text-sm font-bold text-slate-200">
                 <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
@@ -122,10 +129,6 @@ export default function SpanishCalculatorPage() {
                 <span>Atención Telefónica en Español al (530) 725-5383</span>
               </div>
             </div>
-          </div>
-
-          <div className="lg:col-span-6 xl:col-span-5 flex justify-center lg:justify-end">
-            <QuoteCalculator lang="es" />
           </div>
 
         </div>

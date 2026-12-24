@@ -323,25 +323,33 @@ export default function CarShippingCostCalculatorPage() {
         </div>
 
         {/* PART 3 — HERO SECTION WITH EMBEDDED CALCULATOR */}
-        <section id="cost-calculator-widget" className="py-12 md:py-20 bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white border-b border-slate-800 px-4 md:px-8 lg:px-24 relative overflow-hidden">
+        <section id="cost-calculator-widget" className="pt-6 pb-12 md:py-20 bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white border-b border-slate-800 px-4 md:px-8 lg:px-24 relative overflow-hidden">
           
           {/* Subtle Ambient Glow */}
 
-          <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+          <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 lg:gap-x-12 items-center relative z-10">
             
             {/* H1 & Subheading */}
-            <div className="lg:col-span-6 xl:col-span-7">
-              <p className="act-eyebrow !mb-6">100% Free · Instant Estimate · No Email Required</p>
+            <div className="lg:col-span-6 xl:col-span-7 lg:self-end">
+              <p className="act-eyebrow !mb-3 md:!mb-6">100% Free · Instant Estimate · No Email Required</p>
 
-              <h1 className="text-3xl md:text-5xl lg:text-[3.6rem] font-black text-white leading-tight mb-6 tracking-tight">
+              <h1 className="text-3xl md:text-5xl lg:text-[3.6rem] font-black text-white leading-tight mb-3 md:mb-6 tracking-tight">
                 Car Shipping Cost Calculator: <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-blue-300 bg-clip-text text-transparent">See Your Real Price Instantly</span> — No Email Required
               </h1>
 
-              <p className="text-lg md:text-xl text-slate-300 font-medium leading-relaxed mb-8">
+              <p className="text-base md:text-xl text-slate-300 font-medium leading-relaxed">
                 Enter your route, vehicle, and transport type to get a real 2026 price range in seconds — not a lead-gen guess.
               </p>
 
-              {/* Trust Badges */}
+            </div>
+
+            {/* Embedded Quote Calculator Widget Preset */}
+            <div className="lg:col-span-6 xl:col-span-5 lg:row-span-2 flex justify-center lg:justify-end">
+              <QuoteCalculator />
+            </div>
+
+            {/* Trust badges + call button: below the form on phones, under the intro on desktop */}
+            <div className="lg:col-span-6 xl:col-span-7 lg:self-start">
               <div className="flex flex-wrap items-center gap-4 bg-slate-900/90 p-4 rounded-2xl border border-slate-800 shadow-xl max-w-xl mb-8">
                 <div className="flex items-center gap-2.5 pr-4 border-r border-slate-800">
                   <div className="flex text-amber-400">
@@ -371,11 +379,6 @@ export default function CarShippingCostCalculatorPage() {
                   <Phone className="w-4 h-4 text-cyan-200" /> Call Pricing Team: (530) 725-5383
                 </a>
               </div>
-            </div>
-
-            {/* Embedded Quote Calculator Widget Preset */}
-            <div className="lg:col-span-6 xl:col-span-5 flex justify-center lg:justify-end">
-              <QuoteCalculator />
             </div>
 
           </div>
