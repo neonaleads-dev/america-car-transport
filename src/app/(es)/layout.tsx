@@ -17,6 +17,7 @@ import StructuredData from "@/components/seo/StructuredData";
 import { Analytics } from "@vercel/analytics/next";
 import LeadSourceTracker from "@/components/analytics/LeadSourceTracker";
 import CallTracker from "@/components/analytics/CallTracker";
+import ClarityTracker from "@/components/analytics/ClarityTracker";
 import dynamic from "next/dynamic";
 const GSAPScrollAnimations = dynamic(() => import("@/components/animation/GSAPScrollAnimations"), { ssr: false });
 
@@ -63,6 +64,7 @@ export default function EsLayout({
           </div>
         <LeadSourceTracker />
         <CallTracker />
+        <ClarityTracker />
         <Analytics />
       </body>
     </html>

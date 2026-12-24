@@ -314,7 +314,7 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
   };
 
   return (
-    <div className="w-full max-w-[500px] mx-auto bg-white rounded-lg shadow-[0_24px_60px_-20px_rgba(6,24,48,0.55)] overflow-hidden font-sans text-slate-800 flex flex-col relative z-20 border border-navy-900/10">
+    <div data-clarity-mask="true" className="w-full max-w-[500px] mx-auto bg-white rounded-lg shadow-[0_24px_60px_-20px_rgba(6,24,48,0.55)] overflow-hidden font-sans text-slate-800 flex flex-col relative z-20 border border-navy-900/10">
       
       <datalist id="us-cities">
         {US_CITIES.map(city => <option key={city} value={city} />)}

@@ -89,7 +89,12 @@ export default function PrivacyPolicyPage() {
             By submitting a quote request, you consent to receive transactional notifications, driver assignment updates, and dispatch confirmations via phone, email, or SMS. You may opt out of SMS messages at any time by replying STOP.
           </p>
 
-          <h2 className="text-xl font-bold text-slate-900 pt-4">5. Contact Us Regarding Your Data</h2>
+          <h2 className="text-xl font-bold text-slate-900 pt-4">5. Website Analytics &amp; Session Recording</h2>
+          <p>
+            We use Microsoft Clarity to understand how visitors use our website. Clarity uses cookies and similar technology to record behavior such as pages viewed, clicks, scrolling and mouse movement, and shows it to us as heatmaps and session replays. We use this to improve the website. The details you type into our quote form are masked and are not shown in these recordings. If your browser sends a Global Privacy Control signal, we do not load Clarity. For more about how Microsoft collects and uses this data, see the <a href="https://www.microsoft.com/privacy/privacystatement" target="_blank" rel="noopener noreferrer" className="text-blue-700 font-bold underline">Microsoft Privacy Statement</a>.
+          </p>
+
+          <h2 className="text-xl font-bold text-slate-900 pt-4">6. Contact Us Regarding Your Data</h2>
           <p>
             If you have questions regarding this Privacy Policy or wish to request data deletion, please contact us at <a href="mailto:support@americacartransport.com" className="text-blue-700 font-bold underline">support@americacartransport.com</a> or call <a href="tel:5307255383" className="text-blue-700 font-bold underline">(530) 725-5383</a>.
           </p>
