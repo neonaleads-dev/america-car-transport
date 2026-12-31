@@ -116,9 +116,12 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
   const [showVehicleError, setShowVehicleError] = useState(false);
   const [showContactError, setShowContactError] = useState(false);
 
+  // Builds on the latest answers, so fields filled in the same instant (autofill, fast taps) all stay
+  const updateForm = (patch: Partial<typeof formData>) => setFormData((prev) => ({ ...prev, ...patch }));
+
   const choosePickup = (id: PickupChoice, value: string) => {
     setPickupChoice(id);
-    setFormData((prev) => ({ ...prev, pickupDate: value }));
+    updateForm({ pickupDate: value });
   };
 
   // First thing still missing on each step: its message and the field to focus
@@ -493,7 +496,7 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
                       list="us-cities"
                       placeholder={isEs ? "Origen: ciudad o ZIP" : "City or ZIP code..."}
                       value={formData.zipFrom}
-                      onChange={(e) => setFormData({...formData, zipFrom: e.target.value})}
+                      onChange={(e) => updateForm({ zipFrom: e.target.value })}
                       className="w-full bg-transparent text-slate-900 placeholder-slate-400 focus:outline-none font-semibold text-base"
                     />
                     {locationFrom && (
@@ -525,7 +528,7 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
                       list="us-cities"
                       placeholder={isEs ? "Destino: ciudad o ZIP" : "City or ZIP code..."}
                       value={formData.zipTo}
-                      onChange={(e) => setFormData({...formData, zipTo: e.target.value})}
+                      onChange={(e) => updateForm({ zipTo: e.target.value })}
                       className="w-full bg-transparent text-slate-900 placeholder-slate-400 focus:outline-none font-semibold text-base"
                     />
                     {locationTo && (
@@ -585,14 +588,14 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
                   <div className="flex bg-slate-200/80 p-1 rounded-lg">
                     <button 
                       type="button"
-                      onClick={() => setFormData({...formData, transportType: "open"})}
+                      onClick={() => updateForm({ transportType: "open" })}
                       className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-md text-xs font-bold transition-all ${formData.transportType === 'open' ? 'bg-navy-900 text-white shadow-sm' : 'text-slate-700 hover:text-slate-900'}`}
                     >
                       <Car className="w-3.5 h-3.5" /> {isEs ? "Abierto" : "Open"}
                     </button>
                     <button 
                       type="button"
-                      onClick={() => setFormData({...formData, transportType: "enclosed"})}
+                      onClick={() => updateForm({ transportType: "enclosed" })}
                       className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-md text-xs font-bold transition-all ${formData.transportType === 'enclosed' ? 'bg-navy-900 text-white shadow-sm' : 'text-slate-700 hover:text-slate-900'}`}
                     >
                       <Car className="w-3.5 h-3.5" /> {isEs ? "Cerrado" : "Closed"}
@@ -761,7 +764,7 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
                     <User className="absolute left-3.5 top-3.5 w-5 h-5 text-slate-400" />
                     <input 
                       id={`${fieldId}-name`} name="name" autoComplete="name" type="text" placeholder={isEs ? "Juan Pérez" : "John Doe"}
-                      value={formData.fullName} onChange={(e) => setFormData({...formData, fullName: e.target.value})}
+                      value={formData.fullName} onChange={(e) => updateForm({ fullName: e.target.value })}
                       className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-blue-600 font-semibold text-slate-800 text-base sm:text-sm"
                     />
                   </div>
@@ -775,7 +778,7 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
                     <Phone className="absolute left-3.5 top-3.5 w-5 h-5 text-slate-400" />
                     <input 
                       id={`${fieldId}-tel`} name="tel" autoComplete="tel" onBlur={() => setPhoneTouched(true)} type="tel" placeholder="(555) 000-0000"
-                      value={formData.phone} onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                      value={formData.phone} onChange={(e) => updateForm({ phone: e.target.value })}
                       className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-blue-600 font-semibold text-slate-800 text-base sm:text-sm"
                     />
                   </div>
@@ -795,7 +798,7 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
                       <Mail className="absolute left-3.5 top-3.5 w-5 h-5 text-slate-400" />
                       <input 
                         id={`${fieldId}-email`} name="email" autoComplete="email" type="email" autoFocus placeholder={isEs ? "juan@ejemplo.com" : "john@example.com"}
-                        value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})}
+                        value={formData.email} onChange={(e) => updateForm({ email: e.target.value })}
                         className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-blue-600 font-semibold text-slate-800 text-base sm:text-sm"
                       />
                     </div>
@@ -826,7 +829,7 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
                       <Calendar className="absolute left-3.5 top-3.5 w-5 h-5 text-slate-400" />
                       <input 
                         id={`${fieldId}-date`} name="pickup-date" type="date" aria-label={isEs ? "Fecha de recogida" : "Pickup date"}
-                        value={formData.pickupDate} onChange={(e) => setFormData({...formData, pickupDate: e.target.value})}
+                        value={formData.pickupDate} onChange={(e) => updateForm({ pickupDate: e.target.value })}
                         className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-blue-600 font-semibold text-slate-800 text-base sm:text-sm cursor-pointer"
                       />
                     </div>
@@ -838,7 +841,7 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
                     type="checkbox" 
                     id={`${fieldId}-consent`}
                     checked={formData.consent}
-                    onChange={(e) => setFormData({...formData, consent: e.target.checked})}
+                    onChange={(e) => updateForm({ consent: e.target.checked })}
                     className="mt-1 w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer"
                   />
                   <label htmlFor={`${fieldId}-consent`} className="text-xs text-slate-500 leading-relaxed cursor-pointer">
