@@ -8,6 +8,16 @@ import { MapPin, Flag, ArrowDownUp, Phone, Lock, CheckCircle2, Car, Calendar, Lo
 
 type Step = 1 | 2 | 3 | 4;
 
+// Pickup timing choices. `value` is what the team reads in the CRM and email,
+// so it stays in English on the Spanish form too. "date" opens the calendar.
+const PICKUP_CHOICES = [
+  { id: "asap", value: "As soon as possible", en: "As soon as possible", es: "Lo antes posible" },
+  { id: "2weeks", value: "Within 2 weeks", en: "Within 2 weeks", es: "En 2 semanas" },
+  { id: "unsure", value: "Not sure yet", en: "Not sure yet", es: "Aún no sé" },
+  { id: "date", value: "", en: "Pick a date", es: "Elegir fecha" },
+] as const;
+type PickupChoice = (typeof PICKUP_CHOICES)[number]["id"];
+
 interface LocationData {
   city: string;
   state: string;
@@ -99,6 +109,51 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
   // Email is optional, so the phone number must be one the team can call back.
   const [phoneTouched, setPhoneTouched] = useState(false);
   const phoneComplete = formData.phone.replace(/\D/g, "").length >= 10;
+
+  const [pickupChoice, setPickupChoice] = useState<PickupChoice | "">("");
+  const [showEmail, setShowEmail] = useState(false);
+  // Set when the visitor presses the button with something missing
+  const [showVehicleError, setShowVehicleError] = useState(false);
+  const [showContactError, setShowContactError] = useState(false);
+
+  const choosePickup = (id: PickupChoice, value: string) => {
+    setPickupChoice(id);
+    setFormData((prev) => ({ ...prev, pickupDate: value }));
+  };
+
+  // First thing still missing on each step: its message and the field to focus
+  const badVehicle = formData.vehicles.find((v) => !v.year || !v.make.trim() || !v.model.trim());
+  const vehicleProblem = !badVehicle ? null
+    : !badVehicle.year ? { field: `year-${badVehicle.id}`, text: isEs ? "Seleccione el año del vehículo." : "Select the vehicle year." }
+    : !badVehicle.make.trim() ? { field: `make-${badVehicle.id}`, text: isEs ? "Escriba la marca del vehículo." : "Enter the vehicle make." }
+    : { field: `model-${badVehicle.id}`, text: isEs ? "Escriba el modelo del vehículo." : "Enter the vehicle model." };
+  const contactProblem = !formData.fullName.trim() ? { field: "name", text: isEs ? "Escriba su nombre." : "Enter your name." }
+    : !phoneComplete ? { field: "tel", text: isEs ? "Escriba los 10 dígitos de su teléfono." : "Enter all 10 digits of your phone number." }
+    : !pickupChoice ? { field: "pickup-asap", text: isEs ? "Elija cuándo desea la recogida." : "Choose when you need pickup." }
+    : !formData.pickupDate ? { field: "date", text: isEs ? "Elija la fecha de recogida." : "Pick your pickup date." }
+    : !formData.consent ? { field: "consent", text: isEs ? "Marque la casilla para continuar." : "Please tick the box to continue." }
+    : null;
+  const focusField = (field: string) => document.getElementById(`${fieldId}-${field}`)?.focus();
+
+  const handleVehicleNext = () => {
+    if (vehicleProblem) {
+      setShowVehicleError(true);
+      focusField(vehicleProblem.field);
+      return;
+    }
+    setShowVehicleError(false);
+    handleNext();
+  };
+
+  const handleSubmit = () => {
+    if (contactProblem) {
+      setShowContactError(true);
+      focusField(contactProblem.field);
+      return;
+    }
+    setShowContactError(false);
+    handleNext();
+  };
 
   // Counts how far visitors get in the form, once per step, as virtual page views
   // in Vercel Analytics: /quote-step/<step>/<page>. Only the step name is sent,
@@ -339,9 +394,6 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
     }));
   };
 
-  const isVehiclesValid = () => {
-    return formData.vehicles.every(v => v.year && v.make && v.model);
-  };
 
   const slideVariants = {
     initial: { x: 20, opacity: 0 },
@@ -596,10 +648,11 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
                     
                     <div className="grid grid-cols-2 gap-3 mb-3">
                       <div>
-                        <label className="text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-1 block">
+                        <label htmlFor={`${fieldId}-year-${vehicle.id}`} className="text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-1 block">
                           {isEs ? "Año *" : "Year *"}
                         </label>
                         <select 
+                          id={`${fieldId}-year-${vehicle.id}`}
                           value={vehicle.year} 
                           onChange={(e) => updateVehicle(vehicle.id, 'year', e.target.value)}
                           className="w-full bg-paper border border-slate-200 text-slate-800 rounded-lg px-3 py-2.5 focus:outline-none focus:border-blue-400 font-medium text-base sm:text-sm appearance-none cursor-pointer"
@@ -609,11 +662,12 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
                         </select>
                       </div>
                       <div className="relative">
-                        <label className="text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-1 block">
+                        <label htmlFor={`${fieldId}-make-${vehicle.id}`} className="text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-1 block">
                           {isEs ? "Marca *" : "Make *"}
                         </label>
                         <input 
                           type="text" 
+                          id={`${fieldId}-make-${vehicle.id}`}
                           list="top-makes"
                           placeholder={isEs ? "ej. BMW" : "e.g. BMW"}
                           value={vehicle.make} 
@@ -628,11 +682,12 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
 
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-1 block">
+                        <label htmlFor={`${fieldId}-model-${vehicle.id}`} className="text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-1 block">
                           {isEs ? "Modelo *" : "Model *"}
                         </label>
                         <input 
                           type="text" 
+                          id={`${fieldId}-model-${vehicle.id}`}
                           list={modelsCache[vehicle.make] ? `models-${vehicle.make}` : undefined}
                           placeholder={vehicle.make && !modelsCache[vehicle.make] && !fetchingModels[vehicle.make] ? (isEs ? "Cargando..." : "Loading...") : (isEs ? "ej. X5" : "e.g. X5")}
                           value={vehicle.model} 
@@ -665,6 +720,10 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
                 <Plus className="w-4 h-4" /> {isEs ? "+ Agregar Otro Vehículo" : "+ Add Another Vehicle"}
               </button>
 
+              {showVehicleError && vehicleProblem && (
+                <p role="alert" className="mt-3 text-sm font-semibold text-rose-700">{vehicleProblem.text}</p>
+              )}
+
               <div className="mt-auto pt-4 flex gap-3">
                 <button 
                   onClick={handleBack}
@@ -673,8 +732,7 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
                   {isEs ? "Atrás" : "Back"}
                 </button>
                 <button 
-                  onClick={handleNext}
-                  disabled={!isVehiclesValid()}
+                  onClick={handleVehicleNext}
                   className="w-2/3 bg-signal hover:bg-signal-700 text-white font-semibold py-3.5 rounded-xl flex items-center justify-center gap-2 text-base cursor-pointer"
                 >
                   {isEs ? "Datos de Contacto →" : "Contact Details →"}
@@ -685,6 +743,15 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
 
           {step === 3 && (
             <motion.div key="step3" variants={slideVariants} initial="initial" animate="animate" exit="exit" className="flex flex-col flex-grow">
+              <div className="mb-4 rounded-xl border border-slate-200 bg-paper px-4 py-3">
+                <p className="text-sm font-bold text-slate-900">{isEs ? "Último paso" : "Last step"}</p>
+                <p className="mt-0.5 text-sm text-slate-600 break-words">
+                  {locationFrom?.city || formData.zipFrom} → {locationTo?.city || formData.zipTo}
+                  {" · "}
+                  {formData.vehicles.map((v) => `${v.year} ${v.make} ${v.model}`).join(", ")}
+                </p>
+              </div>
+
               <div className="space-y-3">
                 <div>
                   <label htmlFor={`${fieldId}-name`} className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
@@ -700,7 +767,26 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                  <label htmlFor={`${fieldId}-tel`} className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
+                    {isEs ? "Número de Teléfono *" : "Phone Number *"}
+                  </label>
+                  <div className="relative">
+                    <Phone className="absolute left-3.5 top-3.5 w-5 h-5 text-slate-400" />
+                    <input 
+                      id={`${fieldId}-tel`} name="tel" autoComplete="tel" onBlur={() => setPhoneTouched(true)} type="tel" placeholder="(555) 000-0000"
+                      value={formData.phone} onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                      className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-blue-600 font-semibold text-slate-800 text-base sm:text-sm"
+                    />
+                  </div>
+                  {phoneTouched && formData.phone !== "" && !phoneComplete && !showContactError && (
+                    <p role="alert" className="mt-1 text-xs font-semibold text-rose-700">
+                      {isEs ? "Escriba los 10 dígitos de su teléfono." : "Enter all 10 digits of your phone number."}
+                    </p>
+                  )}
+                </div>
+
+                {showEmail ? (
                   <div>
                     <label htmlFor={`${fieldId}-email`} className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
                       {isEs ? "Correo Electrónico (opcional)" : "Email Address (optional)"}
@@ -708,61 +794,64 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
                     <div className="relative">
                       <Mail className="absolute left-3.5 top-3.5 w-5 h-5 text-slate-400" />
                       <input 
-                        id={`${fieldId}-email`} name="email" autoComplete="email" type="email" placeholder={isEs ? "juan@ejemplo.com" : "john@example.com"}
+                        id={`${fieldId}-email`} name="email" autoComplete="email" type="email" autoFocus placeholder={isEs ? "juan@ejemplo.com" : "john@example.com"}
                         value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})}
                         className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-blue-600 font-semibold text-slate-800 text-base sm:text-sm"
                       />
                     </div>
                   </div>
-                  <div>
-                    <label htmlFor={`${fieldId}-tel`} className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
-                      {isEs ? "Número de Teléfono *" : "Phone Number *"}
-                    </label>
-                    <div className="relative">
-                      <Phone className="absolute left-3.5 top-3.5 w-5 h-5 text-slate-400" />
+                ) : (
+                  <button type="button" onClick={() => setShowEmail(true)} className="py-1.5 text-sm font-semibold text-blue-700 hover:underline">
+                    {isEs ? "+ Agregar correo (opcional)" : "+ Add email (optional)"}
+                  </button>
+                )}
+
+                <fieldset>
+                  <legend className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
+                    {isEs ? "¿Cuándo desea la recogida? *" : "When do you need pickup? *"}
+                  </legend>
+                  <div className="grid grid-cols-2 gap-2">
+                    {PICKUP_CHOICES.map((c) => (
+                      <button
+                        key={c.id} id={`${fieldId}-pickup-${c.id}`} type="button" aria-pressed={pickupChoice === c.id}
+                        onClick={() => choosePickup(c.id, c.value)}
+                        className={`min-h-[46px] px-2 py-2 rounded-xl border text-sm font-semibold transition-colors ${pickupChoice === c.id ? "bg-navy-900 border-navy-900 text-white" : "bg-slate-50 border-slate-200 text-slate-800 hover:border-blue-600"}`}
+                      >
+                        {isEs ? c.es : c.en}
+                      </button>
+                    ))}
+                  </div>
+                  {pickupChoice === "date" && (
+                    <div className="relative mt-2">
+                      <Calendar className="absolute left-3.5 top-3.5 w-5 h-5 text-slate-400" />
                       <input 
-                        id={`${fieldId}-tel`} name="tel" autoComplete="tel" onBlur={() => setPhoneTouched(true)} type="tel" placeholder="(555) 000-0000"
-                        value={formData.phone} onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                        className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-blue-600 font-semibold text-slate-800 text-base sm:text-sm"
+                        id={`${fieldId}-date`} name="pickup-date" type="date" aria-label={isEs ? "Fecha de recogida" : "Pickup date"}
+                        value={formData.pickupDate} onChange={(e) => setFormData({...formData, pickupDate: e.target.value})}
+                        className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-blue-600 font-semibold text-slate-800 text-base sm:text-sm cursor-pointer"
                       />
                     </div>
-                    {phoneTouched && formData.phone !== "" && !phoneComplete && (
-                      <p role="alert" className="mt-1 text-xs font-semibold text-rose-700">
-                        {isEs ? "Escriba los 10 dígitos de su teléfono." : "Enter all 10 digits of your phone number."}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                <div>
-                  <label htmlFor={`${fieldId}-date`} className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
-                    {isEs ? "Fecha Preferida de Recogida *" : "Preferred Pickup Date *"}
-                  </label>
-                  <div className="relative">
-                    <Calendar className="absolute left-3.5 top-3.5 w-5 h-5 text-slate-400" />
-                    <input 
-                      id={`${fieldId}-date`} name="pickup-date" type="date" 
-                      value={formData.pickupDate} onChange={(e) => setFormData({...formData, pickupDate: e.target.value})}
-                      className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-blue-600 font-semibold text-slate-800 text-base sm:text-sm cursor-pointer"
-                    />
-                  </div>
-                </div>
+                  )}
+                </fieldset>
 
                 <div className="flex items-start gap-2.5 pt-1">
                   <input 
                     type="checkbox" 
-                    id="consent"
+                    id={`${fieldId}-consent`}
                     checked={formData.consent}
                     onChange={(e) => setFormData({...formData, consent: e.target.checked})}
                     className="mt-1 w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer"
                   />
-                  <label htmlFor="consent" className="text-xs text-slate-500 leading-relaxed cursor-pointer">
+                  <label htmlFor={`${fieldId}-consent`} className="text-xs text-slate-500 leading-relaxed cursor-pointer">
                     {isEs 
                       ? "Al marcar esta casilla, confirmo que he leído y acepto los Términos y Condiciones y la Política de Privacidad. También doy mi consentimiento para recibir llamadas, SMS o correos electrónicos sobre mi solicitud de cotización."
                       : "By checking this box, I confirm that I have read and agree to the Terms & Conditions and Privacy Policy. I also consent to receive calls, SMS, or emails regarding my quote request so I can be provided with accurate pricing, carrier options, and updates about my vehicle shipment."}
                   </label>
                 </div>
               </div>
+
+              {showContactError && contactProblem && (
+                <p role="alert" className="mt-3 text-sm font-semibold text-rose-700">{contactProblem.text}</p>
+              )}
 
               {submitError && (
                 <div className="mt-3 p-3 bg-rose-50 border border-rose-200 rounded-xl text-rose-700 text-xs font-semibold flex items-center gap-2">
@@ -779,8 +868,8 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
                   {isEs ? "Atrás" : "Back"}
                 </button>
                 <button 
-                  onClick={handleNext}
-                  disabled={isSubmitting || !formData.fullName || !phoneComplete || !formData.pickupDate || !formData.consent}
+                  onClick={handleSubmit}
+                  disabled={isSubmitting}
                   className="w-2/3 bg-signal hover:bg-signal-700 text-white font-semibold py-3.5 rounded-xl flex items-center justify-center gap-2 text-base cursor-pointer disabled:opacity-75"
                 >
                   {isSubmitting ? (
@@ -844,6 +933,9 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
                   vehicles: [{ id: Date.now(), year: "", make: "", model: "", condition: "running" }],
                   fullName: "", email: "", phone: "", pickupDate: "", consent: false
                 });
+                setPickupChoice("");
+                setShowEmail(false);
+                setPhoneTouched(false);
                 setLocationFrom(null);
                 setLocationTo(null);
               }} className="text-slate-400 hover:text-slate-600 text-xs font-bold transition-colors">
