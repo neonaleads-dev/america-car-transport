@@ -209,9 +209,41 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-  // Date of the last site-wide content update. Bump it when pages change so
-  // search engines know to recrawl.
-  const lastModified = new Date("2026-11-21");
+  // When each page last changed, so search engines know what to recrawl. Only use
+  // real dates: Google ignores lastmod once it stops matching the pages.
+  const SITE_WIDE_UPDATE = "2026-11-24";
+  const STATE_PAGES_UPDATE = "2027-01-01";
+  const PAGE_UPDATES: Record<string, string> = {
+    "": "2026-12-21",
+    "/es": "2026-12-22",
+    "/es/calculadora": "2027-01-01",
+    "/es/cuanto-cuesta-enviar-un-carro": "2026-12-21",
+    "/es/transporte-de-autos-estados-unidos": "2026-12-22",
+    "/es/transporte-de-carros-entre-estados": "2026-12-21",
+    "/privacy-policy": "2026-12-24",
+    "/routes": "2026-12-21",
+    "/routes/california-to-florida": "2026-12-19",
+    "/routes/california-to-illinois": "2026-12-19",
+    "/routes/california-to-new-york": "2026-12-19",
+    "/routes/california-to-north-carolina": "2026-12-21",
+    "/routes/california-to-texas": "2026-12-19",
+    "/routes/florida-to-california": "2026-12-21",
+    "/routes/florida-to-illinois": "2026-12-19",
+    "/routes/florida-to-new-york": "2026-12-19",
+    "/routes/new-york-to-california": "2026-12-19",
+    "/routes/new-york-to-florida": "2026-12-19",
+    "/routes/north-carolina-to-california": "2026-12-21",
+    "/routes/texas-to-california": "2026-12-19",
+    "/routes/wisconsin-to-florida": "2026-12-21",
+    "/tools/car-shipping-cost-calculator": "2027-01-01",
+  };
+  const lastModifiedFor = (url: string) => {
+    const path = url.slice(baseUrl.length);
+    const date = PAGE_UPDATES[path]
+      ?? (path.startsWith("/locations/") ? STATE_PAGES_UPDATE
+        : SITE_WIDE_UPDATE);
+    return new Date(date);
+  };
 
   return [
     ...staticPages,
@@ -220,5 +252,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...statePages,
     ...routePages,
     ...resourcePages,
-  ].map((entry) => ({ ...entry, lastModified }));
+  ].map((entry) => ({ ...entry, lastModified: lastModifiedFor(entry.url) }));
 }

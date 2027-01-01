@@ -10,6 +10,7 @@ import StatePricingTable from "@/components/location/StatePricingTable";
 import StateConsiderations from "@/components/location/StateConsiderations";
 import StateRouteGrid from "@/components/location/StateRouteGrid";
 import StateCityGrid from "@/components/location/StateCityGrid";
+import StateNearby from "@/components/location/StateNearby";
 import StateFAQ from "@/components/location/StateFAQ";
 import StateGeoSchema from "@/components/location/StateGeoSchema";
 import Footer from "@/components/ui/Footer";
@@ -94,6 +95,9 @@ export default function StatePage({ params }: StatePageProps) {
 
       {/* 5c. Internal Route Link Matrix Hub (SEO Booster) */}
       <StateRouteGrid stateName={stateData.name} />
+
+      {/* 5d. Neighbouring states, plus services and guides */}
+      <StateNearby state={stateData} />
 
       {/* 6. Core Shipping Services Carousel */}
       <ServicesCarousel />

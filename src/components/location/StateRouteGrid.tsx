@@ -16,7 +16,7 @@ const TOP_CALIFORNIA_OUTBOUND_ROUTES: RouteLink[] = [
   { title: "California to New York", slug: "/routes/california-to-new-york", distance: "2,800 mi", avgPrice: "$1,150 - $1,650" },
   { title: "California to Washington", slug: "/routes/california-to-washington", distance: "1,100 mi", avgPrice: "$750 - $1,050" },
   { title: "California to Illinois", slug: "/routes/california-to-illinois", distance: "2,100 mi", avgPrice: "$950 - $1,350" },
-  { title: "California to Hawaii (Port Shipping)", slug: "/services", distance: "2,400 mi", avgPrice: "Port Quote" },
+  { title: "California to Hawaii (Port Shipping)", slug: "/services/hawaii-car-shipping", distance: "2,400 mi", avgPrice: "Port Quote" },
 ];
 
 const TOP_CALIFORNIA_INBOUND_ROUTES: RouteLink[] = [
@@ -62,8 +62,8 @@ const ROUTE_PAGES: Array<RouteLink & { from: string; to: string }> = [
 
 // Shown when a state has no route pages of its own, so the grid never claims another
 // state's routes as this state's.
-const NATIONAL_ROUTES_A = ["/routes/new-york-to-florida", "/routes/california-to-florida", "/routes/florida-to-california", "/routes/texas-to-california", "/routes/california-to-new-york", "/routes/illinois-to-florida"];
-const NATIONAL_ROUTES_B = ["/routes/florida-to-new-york", "/routes/california-to-texas", "/routes/texas-to-florida", "/routes/georgia-to-new-york", "/routes/florida-to-new-jersey", "/routes/california-to-washington"];
+const NATIONAL_ROUTES_A = ["/routes/new-york-to-florida", "/routes/california-to-florida", "/routes/florida-to-california", "/routes/texas-to-california", "/routes/california-to-new-york", "/routes/illinois-to-florida", "/routes/new-york-to-california", "/routes/california-to-illinois"];
+const NATIONAL_ROUTES_B = ["/routes/florida-to-new-york", "/routes/california-to-texas", "/routes/texas-to-florida", "/routes/georgia-to-new-york", "/routes/florida-to-new-jersey", "/routes/california-to-washington", "/routes/texas-to-new-york", "/routes/florida-to-illinois"];
 const pick = (slugs: string[]) => slugs.map((s) => ROUTE_PAGES.find((r) => r.slug === s)!).filter(Boolean);
 
 function routesForState(stateName: string) {
