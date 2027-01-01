@@ -106,12 +106,12 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
   const [showLocationError, setShowLocationError] = useState(false);
   const fieldId = useId();
 
-  // Email is optional, so the phone number must be one the team can call back.
+  // The team calls the phone number and the CRM emails the quote, so both must be usable.
   const [phoneTouched, setPhoneTouched] = useState(false);
   const phoneComplete = formData.phone.replace(/\D/g, "").length >= 10;
+  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(formData.email.trim());
 
   const [pickupChoice, setPickupChoice] = useState<PickupChoice | "">("");
-  const [showEmail, setShowEmail] = useState(false);
   // Set when the visitor presses the button with something missing
   const [showVehicleError, setShowVehicleError] = useState(false);
   const [showContactError, setShowContactError] = useState(false);
@@ -132,6 +132,8 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
     : { field: `model-${badVehicle.id}`, text: isEs ? "Escriba el modelo del vehículo." : "Enter the vehicle model." };
   const contactProblem = !formData.fullName.trim() ? { field: "name", text: isEs ? "Escriba su nombre." : "Enter your name." }
     : !phoneComplete ? { field: "tel", text: isEs ? "Escriba los 10 dígitos de su teléfono." : "Enter all 10 digits of your phone number." }
+    : !formData.email.trim() ? { field: "email", text: isEs ? "Escriba su correo electrónico." : "Enter your email address." }
+    : !emailValid ? { field: "email", text: isEs ? "Revise su correo electrónico, por ejemplo: juan@ejemplo.com." : "Check your email address, for example: john@example.com." }
     : !pickupChoice ? { field: "pickup-asap", text: isEs ? "Elija cuándo desea la recogida." : "Choose when you need pickup." }
     : !formData.pickupDate ? { field: "date", text: isEs ? "Elija la fecha de recogida." : "Pick your pickup date." }
     : !formData.consent ? { field: "consent", text: isEs ? "Marque la casilla para continuar." : "Please tick the box to continue." }
@@ -789,25 +791,19 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
                   )}
                 </div>
 
-                {showEmail ? (
-                  <div>
-                    <label htmlFor={`${fieldId}-email`} className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
-                      {isEs ? "Correo Electrónico (opcional)" : "Email Address (optional)"}
-                    </label>
-                    <div className="relative">
-                      <Mail className="absolute left-3.5 top-3.5 w-5 h-5 text-slate-400" />
-                      <input 
-                        id={`${fieldId}-email`} name="email" autoComplete="email" type="email" autoFocus placeholder={isEs ? "juan@ejemplo.com" : "john@example.com"}
-                        value={formData.email} onChange={(e) => updateForm({ email: e.target.value })}
-                        className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-blue-600 font-semibold text-slate-800 text-base sm:text-sm"
-                      />
-                    </div>
+                <div>
+                  <label htmlFor={`${fieldId}-email`} className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
+                    {isEs ? "Correo Electrónico *" : "Email Address *"}
+                  </label>
+                  <div className="relative">
+                    <Mail className="absolute left-3.5 top-3.5 w-5 h-5 text-slate-400" />
+                    <input 
+                      id={`${fieldId}-email`} name="email" autoComplete="email" type="email" placeholder={isEs ? "juan@ejemplo.com" : "john@example.com"}
+                      value={formData.email} onChange={(e) => updateForm({ email: e.target.value })}
+                      className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-blue-600 font-semibold text-slate-800 text-base sm:text-sm"
+                    />
                   </div>
-                ) : (
-                  <button type="button" onClick={() => setShowEmail(true)} className="py-1.5 text-sm font-semibold text-blue-700 hover:underline">
-                    {isEs ? "+ Agregar correo (opcional)" : "+ Add email (optional)"}
-                  </button>
-                )}
+                </div>
 
                 <fieldset>
                   <legend className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
@@ -937,7 +933,6 @@ export default function QuoteCalculator({ lang = "en" }: QuoteCalculatorProps) {
                   fullName: "", email: "", phone: "", pickupDate: "", consent: false
                 });
                 setPickupChoice("");
-                setShowEmail(false);
                 setPhoneTouched(false);
                 setLocationFrom(null);
                 setLocationTo(null);
